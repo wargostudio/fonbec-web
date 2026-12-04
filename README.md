@@ -66,7 +66,8 @@ En `enviar.php` revisar `DESTINO` (casilla que recibe) y `REMITENTE` (debe exist
 Se respetó la regla de no inventar datos. Estos puntos quedaron identificados:
 
 1. **Monto de la beca:** el sitio anterior mostraba $5.200 / $7.500 (valores desactualizados). Se reemplazó por “escribinos y te contamos el monto vigente”.
-2. **Cifras:** “+2.000 becarios, 16 ciudades de Argentina y 2 de Bolivia” y “+100 voluntarios” salen de páginas sin fecha. Confirmar si siguen vigentes.
+2. **Cifras (actualizadas por FONBEC el 04/12/2026):** +2.000 becarios, 16 filiales en Argentina, +50 ciudades, 2 sedes en Bolivia, +300 voluntarios y 24 personas rentadas.
+   **Pendiente de FONBEC:** nueva foto de Isaac (recibido en 2024), enlaces a las notas de prensa del libro “Soñar sin límites” (2023), lista actualizada de alianzas y trabajo en red, y logos de las empresas que se sumaron.
 3. **Balances:** el más reciente disponible es 2018 y el certificado de exención de Ganancias venció en 2021. Faltan el Balance 2019 y años siguientes, la nómina de autoridades y los certificados CENOC, IPJ y DGR (sus archivos ya no existen).
 4. **Contactos con inconsistencias en el sitio anterior:** Córdoba (se mostraba `comunicación@` pero el enlace iba a `elvira.garayoa@fonbec.org.ar`; se usó este último), Misiones (`.com.ar` vs `.org.ar`; se usó `.org.ar`). El enlace de “IG” en Contacto apuntaba a un sitio ajeno (aahd.com.ar) y se descartó.
 5. **Donaciones:** verificar que el enlace de TuCuota, el QR de Mercado Pago y la página de Help Argentina sigan activos.

@@ -9,7 +9,7 @@ export const site = {
   legalName: 'Fundación FONBEC — Fondo de Becas para Estudiantes',
   url: 'https://www.fonbec.org.ar',
   locale: 'es_AR',
-  version: '20261127c',
+  version: '20261204',
   tagline: 'Fondo de Becas para Estudiantes',
   description:
     'FONBEC es una fundación que conecta dos mundos: el de chicos que quieren estudiar y el de personas generosas que quieren ayudar. Becas, cartas y acompañamiento desde 1999.',
@@ -46,18 +46,19 @@ export const nav = [
 // Cifras con respaldo institucional publicado en fonbec.org.ar
 export const stats = [
   { value: 2000, prefix: '+', label: 'becarios y becarias', note: 'que continúan sus estudios gracias a sus padrinos' },
-  { value: 16, label: 'ciudades de Argentina', note: 'con presencia de FONBEC' },
-  { value: 2, label: 'ciudades de Bolivia', note: 'La Paz y Santa Cruz de la Sierra' },
-  { value: 100, prefix: '+', label: 'voluntarios', note: 'sostienen el trabajo cotidiano' },
+  { value: 16, label: 'filiales en Argentina', note: 'que acompañan a becarios de su región' },
+  { value: 50, prefix: '+', label: 'ciudades', note: 'donde viven y estudian nuestros becarios' },
+  { value: 2, label: 'sedes en Bolivia', note: 'La Paz y Santa Cruz de la Sierra' },
+  { value: 300, prefix: '+', label: 'voluntarios', note: 'junto a un equipo de 24 personas rentadas' },
 ];
 
 export const mission = {
   statement:
-    'Posibilitar, mediante un aporte económico y acompañamiento académico y personal, que estudiantes de entornos socio-económicos vulnerables puedan continuar sus estudios, estimulando el esfuerzo, y concretar sus metas académicas y personales.',
+    'Posibilitar, mediante un aporte económico y acompañamiento académico y personal, que estudiantes de entornos socio-económicos vulnerables puedan continuar sus estudios, estimulando el esfuerzo, y concretar así sus metas académicas y personales.',
   founding:
     'En 1999 Facundo Garayoa (actual Director Ejecutivo) comenzó con FONBEC, buscando padrinos que apoyen económicamente a niños y jóvenes en situación de vulnerabilidad socio-económica, con ganas de estudiar.',
   today:
-    'Hoy FONBEC tiene más de 2.000 becarios, de 16 ciudades de Argentina y 2 ciudades de Bolivia, que gracias a sus padrinos continúan con sus estudios.',
+    'Hoy FONBEC tiene más de 2.000 becarios en más de 50 ciudades, a través de 16 filiales en Argentina y 2 sedes en Bolivia, que gracias a sus padrinos continúan con sus estudios.',
   attributes: [
     { name: 'Educativa', text: 'Creemos en la educación como la herramienta básica de transformación y promoción social del ser humano.' },
     { name: 'Integral', text: 'Sabemos que el progreso del estudiante genera un impacto positivo en él y, también, en su familia y entorno.' },
@@ -78,13 +79,13 @@ export const pillars = [
     key: 'padrinos',
     title: 'Padrinos y madrinas',
     short: 'Personas y empresas que aportan cada mes',
-    text: 'El programa se financia a través de un Fondo de Becas aportado por individuos y empresas: los padrinos. Cuando el padrino es una empresa, pedimos que designe referentes entre sus empleados para que el ahijado siempre pueda establecer un vínculo individual y personal.',
+    text: 'El programa se financia con los aportes mensuales de personas y empresas: los padrinos y madrinas. Cuando el padrino es una empresa, pedimos que designe referentes entre sus empleados para que el ahijado siempre pueda establecer un vínculo individual y personal.',
   },
   {
     key: 'mediadores',
     title: 'Voluntarios y mediadores',
-    short: 'Docentes y vecinos que conocen a cada estudiante',
-    text: 'Los mediadores son voluntarios: docentes o vecinos que, por conocer personalmente a los estudiantes, proponen a los futuros becados. Son el nexo habitual entre la Fundación y los becados: reciben las cartas, pagan las becas y hacen un seguimiento personalizado.',
+    short: 'Docentes, líderes comunitarios y vecinos que conocen a cada estudiante',
+    text: 'Los mediadores son voluntarios: docentes, líderes barriales o comunitarios y vecinos con ascendiente en el barrio que, por conocer personalmente a los estudiantes, proponen a los futuros becados. Son el nexo habitual entre la Fundación y los becados: reciben las cartas, pagan las becas y hacen un seguimiento personalizado.',
   },
   {
     key: 'carta',
@@ -115,7 +116,7 @@ export const testimonials = [
   {
     id: 'isaac',
     name: 'Isaac',
-    role: 'Becario · recibido de médico en 2021',
+    role: 'Becario · recibido de médico en 2024',
     quote: 'Seguir estudiando no se consigue solo con apoyo económico, sino con motivación, consejos y una guía. Y mi padrino siempre está al pie del cañón.',
     img: '/assets/img/isaac-medico.webp',
   },
@@ -207,8 +208,9 @@ export const milestones = [
   { year: '2017', title: 'Encuentro “Total” en Buenos Aires', text: 'Más de 200 personas —becados, padrinos y voluntarios— se reúnen en la escuela René Favaloro de Benavídez. La Nación y El Diario del Centro cuentan la historia de FONBEC.', link: ['Leer la crónica', '/historias/#mauro'], img: '/assets/img/encuentro-buenos-aires-2017.webp' },
   { year: '2018', title: 'Bodegas Abiertas', text: 'Bodegas de Argentina, con el apoyo de Turismo Mendoza, organiza un circuito por 28 bodegas mendocinas a beneficio de FONBEC Mendoza.' },
   { year: '2019', title: 'Una maestra que vale un millón', text: 'María Cristina Gómez, mediadora de FONBEC Rosario, es nominada entre los 50 mejores docentes del mundo.', link: ['Conocé su historia', '/historias/#maria-cristina'], img: '/assets/img/mediadora-y-becarias-rosario.webp' },
+  { year: '2023', title: 'Nuestro primer libro: “Soñar sin límites”', text: 'FONBEC presenta su primer libro, que reúne 16 historias de becarios.' },
   { year: '2024', title: '25 años', text: 'FONBEC celebra 25 años acompañando a estudiantes y uniendo personas a través de la educación.', img: '/assets/img/fonbec-25-anios.webp', contain: true },
-  { year: 'Hoy', title: 'Más de 2.000 becarios', text: 'En 16 ciudades de Argentina y 2 ciudades de Bolivia, gracias a sus padrinos, madrinas y voluntarios.', img: '/assets/img/reconocimiento-trayectoria-plaza.webp' },
+  { year: 'Hoy', title: 'Más de 2.000 becarios', text: 'En más de 50 ciudades, con 16 filiales en Argentina y 2 sedes en Bolivia, gracias a sus padrinos, madrinas y voluntarios.', img: '/assets/img/reconocimiento-trayectoria-plaza.webp' },
 ];
 
 export const filiales = [
@@ -227,7 +229,7 @@ export const filiales = [
   { city: 'Trelew', email: 'trelew@fonbec.org.ar', lat: -43.25, lon: -65.31 },
   { city: 'Tucumán', contact: 'José Vera', email: 'tucuman@fonbec.org.ar', phones: ['3865 58 8016'], lat: -26.82, lon: -65.22 },
   { city: 'Villa María', contact: 'Sandra Parise', email: 'fonbec.vm@gmail.com', phones: ['353 411 6185', '353 569 7188'], lat: -32.41, lon: -63.24 },
-  { city: 'Bolivia', contact: 'Alfredo Mariaca', note: 'La Paz y Santa Cruz de la Sierra', email: 'amariaca@fonbec.org', phones: ['+591 7623 9689'], lat: -16.5, lon: -68.15, abroad: true, extra: [{ city: 'Santa Cruz de la Sierra', lat: -17.78, lon: -63.18 }] },
+  { city: 'Bolivia', contact: 'Alfredo Mariaca', note: 'Sedes en La Paz y Santa Cruz de la Sierra', email: 'amariaca@fonbec.org', phones: ['+591 7623 9689'], lat: -16.5, lon: -68.15, abroad: true, extra: [{ city: 'Santa Cruz de la Sierra', lat: -17.78, lon: -63.18 }] },
 ];
 
 export const sponsors = [

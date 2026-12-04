@@ -48,7 +48,7 @@ export function constellation({ id = 'map', compact = false } = {}) {
     <g class="map__links">${links}</g>
     <g class="map__cities">${dots}</g>
   </svg>
-  <figcaption><span class="map__legend-hq"></span> Oficina Córdoba <span class="map__legend-dot"></span> Filiales y ciudades con becarios</figcaption>
+  <figcaption><span class="map__legend-hq"></span> Oficina Córdoba <span class="map__legend-dot"></span> Filiales en Argentina y sedes en Bolivia</figcaption>
 </figure>`;
 }
 
@@ -165,7 +165,7 @@ export function sponsorMarquee() {
 export const waysToJoin = [
   { n: '01', id: 'apadrinar', title: 'Apadriná', text: 'Acompañá a un estudiante con un aporte mensual y una carta que va y viene.', href: '/colaborar/#apadrinar' },
   { n: '02', id: 'amigos', title: 'Doná', text: 'Como Amigo de FONBEC, con el monto que puedas, sostenés la Misión.', href: '/colaborar/#amigos' },
-  { n: '03', id: 'voluntariado', title: 'Sumá tu tiempo', text: 'Más de 100 voluntarios hacen posible el trabajo cotidiano de FONBEC.', href: '/colaborar/#voluntariado' },
+  { n: '03', id: 'voluntariado', title: 'Sumá tu tiempo', text: 'Más de 300 voluntarios hacen posible el trabajo cotidiano de FONBEC.', href: '/colaborar/#voluntariado' },
   { n: '04', id: 'empresas', title: 'Tu empresa', text: 'Canalizá tu programa de Responsabilidad Social a través de la educación.', href: '/colaborar/#empresas' },
   { n: '05', id: 'becarios', title: 'Quiero estudiar', text: '¿Tenés muchas ganas de estudiar y necesitás apoyo? Empezá tu camino.', href: '/colaborar/#becarios' },
 ];

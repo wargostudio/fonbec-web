@@ -113,14 +113,14 @@ export function home() {
       ${orb({ src: '/assets/img/egresada-bioquimica.webp', alt: 'Una egresada sonríe con un cartel que dice “Me recibí, soy bioquímica”', cls: 'hero__orb hero__orb--b', w: 900, h: 1200, lazy: false, tone: 'teal' })}
       ${orb({ src: '/assets/img/abanderado.webp', alt: 'Un chico abanderado sostiene la bandera argentina', cls: 'hero__orb hero__orb--c', w: 653, h: 1160, lazy: false })}
       <p class="hand hero__note hero__note--a" aria-hidden="true">de la primaria…</p>
-      <p class="hand hero__note hero__note--b" aria-hidden="true">…a la universidad</p>
+      <p class="hand hero__note hero__note--b" aria-hidden="true">…a los estudios superiores</p>
     </div>
   </div>
   <div class="wrap">
     <ul class="hero__facts reveal" style="--d:.55s">
       <li><strong>+2.000</strong> becarios y becarias</li>
-      <li><strong>16</strong> ciudades de Argentina y <strong>2</strong> de Bolivia</li>
-      <li>De la primaria a la <strong>universidad</strong></li>
+      <li><strong>16</strong> filiales y <strong>+50</strong> ciudades</li>
+      <li>De la primaria a los <strong>estudios superiores</strong></li>
     </ul>
   </div>
 </section>
@@ -253,7 +253,7 @@ ${pageHero({
     <div class="mission__text">
       ${eyebrow('', 'Nuestra misión')}
       <h2 class="visually-hidden" id="mission-title">Misión de FONBEC</h2>
-      <p class="mission__statement reveal" data-marks>Posibilitar, mediante <mark>un aporte económico</mark> y <mark>acompañamiento académico y personal</mark>, que estudiantes de entornos socio-económicos vulnerables puedan <mark>continuar sus estudios</mark>, estimulando el esfuerzo, y concretar sus <mark>metas académicas y personales.</mark></p>
+      <p class="mission__statement reveal" data-marks>Posibilitar, mediante <mark>un aporte económico</mark> y <mark>acompañamiento académico y personal</mark>, que estudiantes de entornos socio-económicos vulnerables puedan <mark>continuar sus estudios</mark>, estimulando el esfuerzo, y concretar así sus <mark>metas académicas y personales.</mark></p>
     </div>
   </div>
   <div class="wrap">
@@ -278,12 +278,12 @@ ${pageHero({
   <div class="wrap volunteers__grid">
     <div class="volunteers__media">
       <figure class="volunteers__img reveal"><img src="/assets/img/equipo-voluntarias.webp" alt="Grupo de voluntarias y voluntarios de FONBEC con un banderín con el nombre de la Fundación" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <div class="volunteers__num reveal" style="--d:.15s"><span data-count="100" data-prefix="+">+100</span><small>voluntarios</small></div>
+      <div class="volunteers__num reveal" style="--d:.15s"><span data-count="300" data-prefix="+">+300</span><small>voluntarios</small></div>
     </div>
     <div>
       ${eyebrow('', 'Una organización de voluntarios')}
       <h2 class="h2 reveal">Detrás de cada beca hay <em>personas que dan su tiempo.</em></h2>
-      <p class="reveal">En FONBEC trabajan más de 100 voluntarios y un solo empleado administrativo rentado. Realizan todo tipo de tareas, desde las más profesionalizadas hasta las más sencillas, y todas son de enorme valor: sin ellas FONBEC no podría cumplir su Misión.</p>
+      <p class="reveal">En FONBEC trabajan más de 300 voluntarios, junto a un equipo de 24 personas rentadas. Realizan todo tipo de tareas, desde las más profesionalizadas hasta las más sencillas, y todas son de enorme valor: sin ellas FONBEC no podría cumplir su Misión.</p>
       ${btn('Quiero ser voluntario', '/colaborar/?motivo=voluntariado#voluntariado', 'primary')}
     </div>
   </div>
@@ -337,7 +337,7 @@ export function queHacemos() {
   const levels = [
     ['Primaria', 'Desde los 6 años'],
     ['Secundaria', 'Para terminar la escuela'],
-    ['Terciario y universidad', 'Para llegar a una profesión'],
+    ['Estudios superiores', 'Terciarios, universitarios y oficios'],
   ];
   const initiatives = [
     { t: 'Tutorías y talleres', d: 'Las filiales organizan tutorías universitarias, actividades de fortalecimiento y talleres —como robótica— para que cada becario desarrolle su potencial.', icon: icon.book },
@@ -354,8 +354,8 @@ ${pageHero({ kicker: 'Qué hacemos', title: 'Becas que vienen <em>con compañía
 
 <section class="levels">
   <div class="wrap levels__grid">
-    <div>${eyebrow('', 'El programa de becas')}<h2 class="h2 reveal">Una beca mensual, <em>de la primaria a la universidad.</em></h2>
-    <p class="reveal">Padrinos y madrinas aportan una beca mensual para estudiantes de nivel primario, secundario y terciario o universitario. La beca la administra un mediador voluntario que conoce al estudiante y lo acompaña.</p>
+    <div>${eyebrow('', 'El programa de becas')}<h2 class="h2 reveal">Una beca mensual, <em>de la primaria a los estudios superiores.</em></h2>
+    <p class="reveal">Padrinos y madrinas aportan una beca mensual para estudiantes de nivel primario, secundario y de estudios superiores: terciarios, universitarios y oficios. La beca la administra un mediador voluntario que conoce al estudiante y lo acompaña.</p>
     <figure class="levels__img reveal"><img src="/assets/img/bienvenida-programa-becas.webp" alt="Un becario recibe su certificado de bienvenida al Programa de Becas junto a dos integrantes de FONBEC" width="1100" height="825" loading="lazy" decoding="async"><figcaption>Bienvenida al Programa de Becas.</figcaption></figure></div>
     <ol class="levels__list">${levels.map(([t, d], i) => `<li class="reveal" style="--d:${i * 0.08}s"><span class="levels__n">${i + 1}</span><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>
   </div>
@@ -400,7 +400,7 @@ ${pageHero({ kicker: 'Qué hacemos', title: 'Becas que vienen <em>con compañía
 </section>
 
 ${ctaBand({ title: '¿Querés acompañar <em>a un estudiante?</em>', primary: btn('Quiero apadrinar', '/colaborar/#apadrinar', 'lime'), secondary: link('Otras formas de colaborar', '/colaborar/', ' data-light') })}`;
-  return page({ path: '/que-hacemos/', title: 'Qué hacemos', description: 'El programa de becas de FONBEC: aporte mensual de padrinos, mediadores voluntarios, cartas, encuentros y acompañamiento de la primaria a la universidad.', body, breadcrumbs: crumbs });
+  return page({ path: '/que-hacemos/', title: 'Qué hacemos', description: 'El programa de becas de FONBEC: aporte mensual de padrinos, mediadores voluntarios, cartas, encuentros y acompañamiento de la primaria a los estudios superiores.', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== IMPACTO
@@ -477,7 +477,7 @@ ${pageHero({ kicker: 'Impacto y transparencia', title: 'Resultados que <em>tiene
 </section>
 
 ${ctaBand({ title: 'Tu empresa también <em>puede ser madrina.</em>', text: 'Existen tantas modalidades de padrinazgo como deseos de ayudar, incluido el padrinazgo compartido entre empresa y empleados.', primary: btn('Hablemos de RSE', '/colaborar/?motivo=empresa#empresas', 'lime'), secondary: '' })}`;
-  return page({ path: '/impacto/', title: 'Impacto y transparencia', description: 'Más de 2.000 becarios en 16 ciudades de Argentina y 2 de Bolivia. Conocé el impacto de FONBEC, sus reconocimientos, balances auditados y empresas que apoyan.', body, breadcrumbs: crumbs });
+  return page({ path: '/impacto/', title: 'Impacto y transparencia', description: 'Más de 2.000 becarios en más de 50 ciudades, con 16 filiales en Argentina y 2 sedes en Bolivia. Impacto, reconocimientos, balances y empresas que apoyan.', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== HISTORIAS
@@ -492,7 +492,7 @@ ${pageHero({ kicker: 'Historias', title: 'Detrás de cada beca, <em>una historia
     ${orb({ src: '/assets/img/isaac-medico.webp', alt: 'Isaac, becario de FONBEC recibido de médico', w: 204, h: 451, cls: 'feature-story__orb', lazy: false })}
     <blockquote class="feature-story__quote reveal">
       <p>“Seguir estudiando no se consigue solo con apoyo económico, sino con motivación, consejos y una guía. Y mi padrino siempre está <em>al pie del cañón.</em>”</p>
-      <footer><cite>Isaac</cite><span>Becario de FONBEC · Recibido de médico en 2021</span></footer>
+      <footer><cite>Isaac</cite><span>Becario de FONBEC · Recibido de médico en 2024</span></footer>
     </blockquote>
   </div>
 </section>
@@ -555,7 +555,7 @@ ${pageHero({ kicker: 'Colaborar', title: 'Tu ayuda llega <em>con nombre y apelli
     <div class="give__text">
       <p class="give__n">01</p>
       <h2 class="h2 reveal">Apadriná <em>a un estudiante.</em></h2>
-      <p class="reveal">Como padrino o madrina de FONBEC aportás una beca mensual para un estudiante de nivel primario, secundario o terciario/universitario.</p>
+      <p class="reveal">Como padrino o madrina de FONBEC aportás una beca mensual para un estudiante de nivel primario, secundario o de estudios superiores (terciarios, universitarios u oficios).</p>
       <p class="reveal">La relación no es solo económica: se relacionan mediante cartas periódicas. A través de ellas vas conociendo los distintos aspectos de la vida de tu ahijado o ahijada, y se establece un vínculo muchas veces duradero en el tiempo. Cuando ambos lo desean, FONBEC facilita el encuentro.</p>
       <div class="give__amount reveal">
         <p class="give__amount-label">Aporte mensual de la beca</p>
@@ -598,7 +598,7 @@ ${pageHero({ kicker: 'Colaborar', title: 'Tu ayuda llega <em>con nombre y apelli
     <div class="give__text">
       <p class="give__n">03</p>
       <h2 class="h2 reveal">Sumá <em>tu tiempo.</em></h2>
-      <p class="reveal">En FONBEC trabajan más de 100 voluntarios y solo un empleado administrativo rentado. Hay tareas de todo tipo, desde las más profesionalizadas hasta las más sencillas, y todas son de enorme valor. También podés ser mediador: docentes y vecinos que conocen a los estudiantes y los acompañan de cerca.</p>
+      <p class="reveal">En FONBEC trabajan más de 300 voluntarios, junto a un equipo de 24 personas rentadas. Hay tareas de todo tipo, desde las más profesionalizadas hasta las más sencillas, y todas son de enorme valor. También podés ser mediador: docentes y vecinos que conocen a los estudiantes y los acompañan de cerca.</p>
       <p class="reveal"><strong>Siempre necesitamos voluntarios.</strong></p>
     </div>
     <div class="give__aside reveal">
