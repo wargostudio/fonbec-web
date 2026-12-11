@@ -9,14 +9,14 @@ const py = (lat) => ((LAT0 - lat) / (LAT0 - LAT1)) * H;
 // posición de etiqueta para evitar superposiciones: [dx, dy, anchor]
 const LABEL = {
   'Bolivia': [-10, -10, 'end'], 'Santa Cruz de la Sierra': [10, 4, 'start'], 'Salta': [10, 4, 'start'], 'Tucumán': [10, 4, 'start'],
-  'Catamarca': [-10, 4, 'end'], 'Misiones': [-10, -8, 'end'], 'Santa Fe': [10, -6, 'start'], 'San Juan': [-10, 4, 'end'],
+  'Misiones': [-10, -8, 'end'], 'Santa Fe': [10, -6, 'start'], 'Rafaela': [2, -11, 'middle'], 'Entre Ríos': [10, 8, 'start'],
   'Córdoba': [-12, -10, 'end'], 'Rosario': [10, 6, 'start'], 'Villa María': [-10, 14, 'end'], 'Mendoza': [-10, 6, 'end'],
   'Buenos Aires': [10, 4, 'start'], 'Tandil': [-10, 4, 'end'], 'Mar del Plata': [10, 8, 'start'], 'Bahía Blanca': [-10, 6, 'end'], 'Trelew': [10, 4, 'start'],
 };
 
 export function constellation({ id = 'map', compact = false } = {}) {
   const points = filiales.flatMap((f) => [
-    { city: f.abroad ? 'La Paz' : f.city, label: f.abroad ? 'Bolivia' : f.city, lat: f.lat, lon: f.lon, hq: f.hq },
+    { city: f.abroad ? 'La Paz' : f.city, label: f.abroad ? 'Bolivia' : f.mapLabel || f.city, lat: f.lat, lon: f.lon, hq: f.hq },
     ...(f.extra || []).map((e) => ({ city: e.city, label: e.city, lat: e.lat, lon: e.lon })),
   ]);
   const hq = points.find((p) => p.hq);

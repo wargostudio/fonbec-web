@@ -9,7 +9,7 @@ export const site = {
   legalName: 'Fundación FONBEC — Fondo de Becas para Estudiantes',
   url: 'https://www.fonbec.org.ar',
   locale: 'es_AR',
-  version: '20261204',
+  version: '20261211',
   tagline: 'Fondo de Becas para Estudiantes',
   description:
     'FONBEC es una fundación que conecta dos mundos: el de chicos que quieren estudiar y el de personas generosas que quieren ayudar. Becas, cartas y acompañamiento desde 1999.',
@@ -151,6 +151,8 @@ export const testimonials = [
 
 // Historias (resumen editorial + texto completo original publicado por FONBEC en su sitio)
 export const stories = [
+  { id: 'martin', kicker: 'Nota en La Nación · 2026', title: 'Martín escribió un mail para pedir una beca y hoy es abogado de la UBA', external: 'https://www.lanacion.com.ar/comunidad/a-los-17-anos-cuando-su-familia-no-llegaba-a-fin-de-mes-escribio-un-mail-para-pedir-una-beca-hoy-es-nid10122026/',
+    text: 'Creció en Garín, hijo de una empleada doméstica. A fines de 2022, con el CBC aprobado, le escribió a Facundo Garayoa para pedir una beca y a las pocas semanas empezó a recibirla. Con 21 años se recibió de abogado en la UBA y hoy es ayudante de cátedra. Su historia fue publicada por La Nación en diciembre de 2026.' },
   { id: 'catherina', kicker: 'De ahijada a madrina', title: 'Catherina eligió devolver lo que recibió', source: ['de-ahijada-a-madrina-2'],
     text: 'Catherina Bringas Navarro fue ahijada de la empresa ISCOT Services. Terminó el secundario, se capacitó en Turismo, Hotelería y Gastronomía gracias a una beca extraordinaria y, a través de la Bolsa de Trabajo de FONBEC, empezó a trabajar. A los 18 años se convirtió en una de las madrinas más jóvenes de la Fundación.' },
   { id: 'sergio', kicker: 'Predicando con el ejemplo', title: 'Sergio fue becario y hoy es padrino', source: ['predicando-con-el-ejemplo'],
@@ -192,6 +194,7 @@ export const moments = [
 
 // FONBEC en los medios
 export const press = [
+  { year: '2026', outlet: 'La Nación', title: 'A los 17 años escribió un mail para pedir una beca: hoy es abogado de la UBA', href: 'https://www.lanacion.com.ar/comunidad/a-los-17-anos-cuando-su-familia-no-llegaba-a-fin-de-mes-escribio-un-mail-para-pedir-una-beca-hoy-es-nid10122026/' },
   { year: '2023', outlet: 'La Nación', title: '“Jamás voy a olvidar ese día”: la historia de Stella', href: 'https://www.lanacion.com.ar/lifestyle/jamas-voy-a-olvidar-ese-dia-vivia-en-un-barrio-carenciado-y-hoy-trabaja-en-europa-gracias-a-una-nid12092023/' },
   { year: '2019', outlet: 'El Correo Gallego', title: 'Una maestra que vale un millón', href: 'https://www.elcorreogallego.es/tendencias/ecg/maestra-vale-un-millon/idEdicion-2019-01-28/idNoticia-1161829' },
   { year: '2017', outlet: 'La Nación', title: 'No pueden terminar sus estudios por falta de recursos y buscan padrinos', href: 'http://www.lanacion.com.ar/2020596' },
@@ -214,21 +217,21 @@ export const milestones = [
 ];
 
 export const filiales = [
-  { city: 'Bahía Blanca', contact: 'Marcela Anet', email: 'bahiablanca@fonbec.org.ar', phones: ['11 4578 7821'], lat: -38.72, lon: -62.27 },
-  { city: 'Buenos Aires', contact: 'Marina Horno', email: 'buenosairesfonbec@gmail.com', phones: ['11 7365 7853', '11 2255 7073'], lat: -34.6, lon: -58.38 },
-  { city: 'Catamarca', email: 'catamarca@fonbec.org.ar', lat: -28.47, lon: -65.78 },
-  { city: 'Córdoba', contact: 'Elvira Garayoa', email: 'elvira.garayoa@fonbec.org.ar', phones: ['0351 341 9008'], address: 'Obispo Trejo 219, Oficina 302', lat: -31.42, lon: -64.18, hq: true },
-  { city: 'Mar del Plata', contact: 'Norma Chornoguvsky', note: 'Super Tenedores / FONBEC', email: 'mardelplata@fonbec.org.ar', phones: ['223 608 0152'], lat: -38.0, lon: -57.56 },
-  { city: 'Mendoza', contact: 'María Graciela Sanz', email: 'barrancograciela@gmail.com', phones: ['0261 15 600 6521'], address: 'Chile 759, 2.º 1', lat: -32.89, lon: -68.84 },
-  { city: 'Misiones', contact: 'Ivana Riveros da Silva', email: 'misiones@fonbec.org.ar', phones: ['3755 50 8367'], lat: -27.37, lon: -55.9 },
-  { city: 'Rosario', contact: 'Inés Risso', email: 'rosario@fonbec.org.ar', phones: ['0341 15 376 7247'], address: 'Corrientes 729, oficina 903', lat: -32.95, lon: -60.65 },
-  { city: 'Salta', contact: 'Marcela Bravo', email: 'salta@fonbec.org.ar', phones: ['3876 84 7575', '0387 453 2035'], lat: -24.79, lon: -65.41 },
-  { city: 'San Juan', email: 'sanjuan@fonbec.org.ar', lat: -31.54, lon: -68.53 },
-  { city: 'Santa Fe', contact: 'Martín Masetto', email: 'santafe@fonbec.org.ar', phones: ['345 402 6263'], lat: -31.63, lon: -60.7 },
-  { city: 'Tandil', contact: 'Verónica Flores', email: 'tandil@fonbec.org.ar', phones: ['249 433 5298'], lat: -37.32, lon: -59.13 },
-  { city: 'Trelew', email: 'trelew@fonbec.org.ar', lat: -43.25, lon: -65.31 },
-  { city: 'Tucumán', contact: 'José Vera', email: 'tucuman@fonbec.org.ar', phones: ['3865 58 8016'], lat: -26.82, lon: -65.22 },
-  { city: 'Villa María', contact: 'Sandra Parise', email: 'fonbec.vm@gmail.com', phones: ['353 411 6185', '353 569 7188'], lat: -32.41, lon: -63.24 },
+  // Datos actualizados por FONBEC (planilla de filiales, diciembre 2026)
+  { city: 'Bahía Blanca', contact: 'Sandra Baioni', email: 'bahiablanca@fonbec.org.ar', phones: ['291 412 0274'], lat: -38.72, lon: -62.27 },
+  { city: 'Buenos Aires', contact: 'Sandra Busquet y Marina Horno', email: 'buenosaires@fonbec.org.ar', phones: ['11 7365 7853'], lat: -34.6, lon: -58.38 },
+  { city: 'Córdoba', contact: 'Elvira Garayoa', email: 'comunicacion@fonbec.org.ar', phones: ['351 341 9008'], address: 'Obispo Trejo 219, Oficina 302', lat: -31.42, lon: -64.18, hq: true },
+  { city: 'Entre Ríos', contact: 'Marisel Retamal', email: 'entrerios@fonbec.org.ar', phones: ['343 514 2089'], lat: -32.0, lon: -59.3 },
+  { city: 'Mar del Plata', contact: 'Leticia Rigoni', email: 'mardelplata@fonbec.org.ar', phones: ['223 535 1607'], lat: -38.0, lon: -57.56 },
+  { city: 'Mendoza', contact: 'Graciela Barranco', email: 'mendoza@fonbec.org.ar', phones: ['261 600 6521'], address: 'Chile 759, 2.º 1', lat: -32.89, lon: -68.84 },
+  { city: 'Misiones', contact: 'Ivana Riveros Da Silva', email: 'misiones@fonbec.org.ar', phones: ['3755 50 8367'], lat: -27.37, lon: -55.9 },
+  { city: 'Rafaela', contact: 'Graciela Sada', email: 'rafaela@fonbec.org.ar', phones: ['3492 22 1141'], lat: -31.25, lon: -61.49 },
+  { city: 'Rosario', contact: 'Inés Risso', email: 'rosario@fonbec.org.ar', phones: ['341 376 7247'], address: 'Corrientes 729, oficina 903', lat: -32.95, lon: -60.65 },
+  { city: 'Salta y Tucumán', mapLabel: 'Tucumán', contact: 'Noelia Mayer', email: 'tucuman@fonbec.org.ar', phones: ['381 622 7695'], lat: -26.82, lon: -65.22, extra: [{ city: 'Salta', lat: -24.79, lon: -65.41 }] },
+  { city: 'Santa Fe', contact: 'Agustín', email: 'santafe@fonbec.org.ar', phones: ['342 514 8911'], lat: -31.63, lon: -60.7 },
+  { city: 'Tandil', contact: 'Sofía Berazadi', email: 'tandil@fonbec.org.ar', phones: ['249 420 5734'], lat: -37.32, lon: -59.13 },
+  { city: 'Trelew', contact: 'Paola Rearte', email: 'trelew@fonbec.org.ar', phones: ['351 508 9641'], lat: -43.25, lon: -65.31 },
+  { city: 'Villa María', contact: 'Miriam Zenón', email: 'villamaria@fonbec.org.ar', phones: ['353 429 7451'], lat: -32.41, lon: -63.24 },
   { city: 'Bolivia', contact: 'Alfredo Mariaca', note: 'Sedes en La Paz y Santa Cruz de la Sierra', email: 'amariaca@fonbec.org', phones: ['+591 7623 9689'], lat: -16.5, lon: -68.15, abroad: true, extra: [{ city: 'Santa Cruz de la Sierra', lat: -17.78, lon: -63.18 }] },
 ];
 
