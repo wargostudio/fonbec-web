@@ -1,0 +1,7 @@
+---
+# Deploy en cPanel (Git Version Control → Manage → Pull or Deploy → Deploy HEAD Commit).
+# Copia el contenido de dist/ a public_html. No borra nada: cartas-test y .well-known quedan intactos.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/fonbec/public_html/
+    - /bin/cp -R dist/. $DEPLOYPATH

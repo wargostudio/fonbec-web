@@ -88,6 +88,12 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # No tocar la renovación del certificado SSL ni el subdominio cartas-test,
+  # que vive en una carpeta dentro de public_html.
+  RewriteRule ^\.well-known/ - [L]
+  RewriteCond %{HTTP_HOST} ^cartas-test\. [NC]
+  RewriteRule ^ - [L]
+
   # Si el hosting publica la raíz del repositorio (Hostinger + Git), la raíz reenvía aquí
   # internamente. Si alguien pide /dist/... directamente, lo llevamos a la URL limpia.
   RewriteCond %{THE_REQUEST} ^\S+\s/dist/(\S*)\s
