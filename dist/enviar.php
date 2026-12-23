@@ -22,10 +22,14 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 function responder(int $code, array $data): void { http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
-function limpio(string $k, int $max = 200): string {
-  $v = trim((string)($_POST[$k] ?? ''));
-  $v = str_replace(["\r", "\0"], '', $v);
-  return mb_substr($v, 0, $max);
+// Sin mbstring: el PHP del servidor de FONBEC no trae esa extensión.
+function largo(string $v): int { return (int) preg_match_all('/./us', $v); }
+// Los campos de una línea no admiten saltos: evita que se inyecten encabezados en el correo.
+function limpio(string $k, int $max = 200, bool $multilinea = false): string {
+  $v = $_POST[$k] ?? '';
+  $v = is_string($v) ? str_replace(["\r", "\0"], '', $v) : '';
+  if (!$multilinea) $v = str_replace("\n", ' ', $v);
+  return preg_match('/^.{0,' . $max . '}/us', trim($v), $m) ? $m[0] : '';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') responder(405, ['ok' => false, 'error' => 'Método no permitido']);
@@ -49,16 +53,16 @@ $telefono = limpio('telefono', 40);
 $ciudad   = limpio('ciudad', 80);
 $empresa  = limpio('empresa', 120);
 $como     = limpio('como_conocio', 200);
-$mensaje  = limpio('mensaje', 4000);
+$mensaje  = limpio('mensaje', 4000, true);
 $acepto   = !empty($_POST['acepto']);
 
 $errores = [];
 if (!isset(MOTIVOS[$motivo])) $motivo = 'consulta';
-if (mb_strlen($nombre) < 2)   $errores[] = 'nombre';
-if (mb_strlen($apellido) < 2) $errores[] = 'apellido';
+if (largo($nombre) < 2)   $errores[] = 'nombre';
+if (largo($apellido) < 2) $errores[] = 'apellido';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errores[] = 'email';
 if ($telefono !== '' && !preg_match('/^[0-9+()\-\s]{6,}$/', $telefono)) $errores[] = 'telefono';
-if (mb_strlen($mensaje) < 10) $errores[] = 'mensaje';
+if (largo($mensaje) < 10) $errores[] = 'mensaje';
 if (!$acepto) $errores[] = 'acepto';
 if ($errores) responder(422, ['ok' => false, 'error' => 'Datos inválidos', 'campos' => $errores]);
 
@@ -79,7 +83,7 @@ $cuerpo = implode("\n", [
 ]);
 $headers = [
   'From: FONBEC Web <' . REMITENTE . '>',
-  'Reply-To: ' . $nombre . ' ' . $apellido . ' <' . $email . '>',
+  'Reply-To: =?UTF-8?B?' . base64_encode($nombre . ' ' . $apellido) . '?= <' . $email . '>',
   'MIME-Version: 1.0',
   'Content-Type: text/plain; charset=UTF-8',
   'Content-Transfer-Encoding: 8bit',
