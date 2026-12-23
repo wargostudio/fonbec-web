@@ -1,6 +1,13 @@
+import { statSync } from 'node:fs';
 import { site, mission, pillars, becarioRequirements, testimonials, stories, milestones, filiales, companiesText, network, documents, postsBySlug, graduates, moments, press } from './content.mjs';
 import { page, pageHero, ctaBand, btn, link, eyebrow, orb, initialsOrb, icon, esc, fmtDate, socialLinks } from './layout.mjs';
 import { constellation, statsList, howDiagram, howSteps, testimonialTabs, sponsorMarquee, joinRows, waysToJoin } from './shared.mjs';
+
+// Peso del PDF, para avisar antes de descargarlo desde el celular.
+const docSize = (file) => {
+  const mb = statSync(new URL(`./static/assets/docs/${file}`, import.meta.url)).size / 1048576;
+  return `${Math.max(mb, 0.1).toLocaleString('es-AR', { maximumFractionDigits: 1 })} MB`;
+};
 
 const org = {
   '@context': 'https://schema.org',
@@ -458,11 +465,10 @@ ${pageHero({ kicker: 'Impacto y transparencia', title: 'Resultados que <em>tiene
     <div>
       ${eyebrow('', 'Transparencia')}
       <h2 class="h2 reveal">Balances <em>y certificados.</em></h2>
-      <p class="reveal">La sustentabilidad de FONBEC depende de la confianza de quienes aportan. Por eso publicamos nuestros balances —los de 2017 y 2018, auditados por Deloitte— y la documentación institucional vigente.</p>
-      <p class="docs__pending">Los balances más recientes se publicarán en esta sección.</p>
+      <p class="reveal">La sustentabilidad de FONBEC depende de la confianza de quienes aportan. Por eso publicamos nuestros balances y la documentación institucional. Los balances de 2017, 2018 y 2022 fueron auditados por Deloitte; los de 2023, 2024 y 2025 incluyen el informe de un auditor independiente.</p>
     </div>
     <ul class="docs__list">${documents
-      .map((d) => `<li class="reveal"><a href="/assets/docs/${d.file}" target="_blank" rel="noopener" type="application/pdf"><span class="docs__icon">${icon.download}</span><span><strong>${d.title}</strong><small>${d.meta} · PDF</small></span></a></li>`)
+      .map((d) => `<li class="reveal"><a href="/assets/docs/${d.file}" target="_blank" rel="noopener" type="application/pdf"><span class="docs__icon">${icon.download}</span><span><strong>${d.title}</strong><small>${d.meta} · PDF, ${docSize(d.file)}</small></span></a></li>`)
       .join('')}</ul>
   </div>
 </section>

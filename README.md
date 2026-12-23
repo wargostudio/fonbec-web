@@ -32,7 +32,7 @@ Sitio institucional completo, estático y sin dependencias de ejecución.
 /historia/                Línea de tiempo 1999 → hoy
 /que-hacemos/             Programa de becas, encuentros, iniciativas, compromiso del becario
 /impacto/                 Cifras, mapa de filiales, crecimiento, reconocimientos, prensa, balances, empresas
-/historias/               Egresados, 10 historias completas (texto original desplegable) y testimonios
+/historias/               Egresados, 11 historias completas (texto original desplegable) y testimonios
 /colaborar/               Apadrinar · Donar · Voluntariado · Empresas · Ser becario + formulario
 /contacto/                Formulario, canales y buscador de filiales
 ```
@@ -68,7 +68,7 @@ Se respetó la regla de no inventar datos. Estos puntos quedaron identificados:
 1. **Monto de la beca:** el sitio anterior mostraba $5.200 / $7.500 (valores desactualizados). Se reemplazó por “escribinos y te contamos el monto vigente”.
 2. **Cifras (actualizadas por FONBEC el 04/12/2026):** +2.000 becarios, 16 filiales en Argentina, +50 ciudades, 2 sedes en Bolivia, +300 voluntarios y 24 personas rentadas.
    **Pendiente de FONBEC:** nueva foto de Isaac (recibido en 2024), enlaces a las notas de prensa del libro “Soñar sin límites” (2023), lista actualizada de alianzas y trabajo en red, y logos de las empresas que se sumaron.
-3. **Balances:** el más reciente disponible es 2018 y el certificado de exención de Ganancias venció en 2021. Faltan el Balance 2019 y años siguientes, la nómina de autoridades y los certificados CENOC, IPJ y DGR (sus archivos ya no existen).
+3. **Balances:** están publicados 2016, 2017, 2018, 2022, 2023, 2024 y 2025. Faltan 2019, 2020 y 2021. El certificado de exención de Ganancias publicado venció en 2021. También faltan la nómina de autoridades y los certificados CENOC, IPJ y DGR (sus archivos ya no existen).
 4. **Filiales:** actualizadas con la planilla de FONBEC (diciembre 2026): 14 filiales en Argentina (Salta y Tucumán comparten contacto) + Bolivia. Catamarca y San Juan no figuran en la planilla y se quitaron. Las direcciones de Córdoba, Mendoza y Rosario se conservaron del sitio anterior; confirmar que sigan vigentes. En Santa Fe falta el apellido del contacto (Agustín) y el teléfono de Trelew tiene característica 351 (Córdoba): verificar.
 5. **Donaciones:** verificar que el enlace de TuCuota, el QR de Mercado Pago y la página de Help Argentina sigan activos.
 6. **Fotos:** se incorporaron 12 de las 18 fotos nuevas. Quedaron afuera la del niño en el hospital (privacidad de un menor), dos reuniones con personas no identificadas, la del evento “Para Servir” y un certificado repetido. Confirmar que todas las personas que aparecen autorizaron la publicación.

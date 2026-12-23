@@ -9,7 +9,7 @@ export const site = {
   legalName: 'Fundación FONBEC — Fondo de Becas para Estudiantes',
   url: 'https://www.fonbec.org.ar',
   locale: 'es_AR',
-  version: '20261211',
+  version: '20261223',
   tagline: 'Fondo de Becas para Estudiantes',
   description:
     'FONBEC es una fundación que conecta dos mundos: el de chicos que quieren estudiar y el de personas generosas que quieren ayudar. Becas, cartas y acompañamiento desde 1999.',
@@ -264,13 +264,18 @@ export const network = [
   'Rotary Club', 'Universidad Nacional del Centro (UNICEN) – Facultad de Ciencias Económicas', 'Universidad Torcuato Di Tella',
 ];
 
+// Balances primero (del más nuevo al más viejo) y después los certificados.
 export const documents = [
-  { title: 'Certificado de exención de Ganancias', meta: 'Vigente hasta 31/12/2021', file: 'certificado-exencion-ganancias-2021.pdf' },
-  { title: 'Certificado de habilitación', meta: '2021', file: 'certificado-habilitacion-2021.pdf' },
+  { title: 'Balance 2025', meta: 'Con informe de auditoría', file: 'balance-2025.pdf' },
+  { title: 'Balance 2024', meta: 'Con informe de auditoría', file: 'balance-2024.pdf' },
+  { title: 'Balance 2023', meta: 'Con informe de auditoría', file: 'balance-2023.pdf' },
+  { title: 'Memoria y balance 2022', meta: 'Auditado por Deloitte', file: 'balance-2022-auditado-deloitte.pdf' },
   { title: 'Balance 2018', meta: 'Auditado por Deloitte', file: 'balance-2018-auditado-deloitte.pdf' },
-  { title: 'Certificado de subsistencia', meta: '2018', file: 'certificado-subsistencia-2018.pdf' },
   { title: 'Balance 2017', meta: 'Auditado por Deloitte', file: 'balance-2017-auditado-deloitte.pdf' },
   { title: 'Balance 2016', meta: 'Estados contables', file: 'balance-2016.pdf' },
+  { title: 'Certificado de exención de Ganancias', meta: 'Vigente hasta 31/12/2021', file: 'certificado-exencion-ganancias-2021.pdf' },
+  { title: 'Certificado de habilitación', meta: '2021', file: 'certificado-habilitacion-2021.pdf' },
+  { title: 'Certificado de subsistencia', meta: '2018', file: 'certificado-subsistencia-2018.pdf' },
   { title: 'Certificado de habilitación', meta: '2014', file: 'certificado-habilitacion-2014.pdf' },
 ];
 
