@@ -10,19 +10,38 @@ const docSize = (file) => {
 };
 
 const org = {
-  '@context': 'https://schema.org',
   '@type': 'NGO',
-  name: 'FONBEC — Fondo de Becas para Estudiantes',
-  alternateName: 'Fundación FONBEC',
-  url: site.url,
-  logo: `${site.url}/assets/img/logo-fonbec.png`,
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  legalName: site.legalName,
+  alternateName: [site.tagline, 'Fundación FONBEC'],
+  url: `${site.url}/`,
+  logo: { '@type': 'ImageObject', url: `${site.url}/assets/img/logo-fonbec.png` },
+  image: `${site.url}/assets/img/og-fonbec.jpg`,
   foundingDate: '1999',
   founder: { '@type': 'Person', name: 'Facundo Garayoa' },
   email: site.email,
   telephone: '+54 351 341 9008',
   address: { '@type': 'PostalAddress', streetAddress: 'Obispo Trejo 219, Oficina 302', addressLocality: 'Córdoba', addressCountry: 'AR' },
+  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Country', name: 'Bolivia' }],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'Consultas', email: site.email, telephone: '+54 9 341 376 7247', availableLanguage: 'es', url: `${site.url}/contacto/` },
+  potentialAction: { '@type': 'DonateAction', name: 'Donar a FONBEC', target: `${site.url}/colaborar/#amigos` },
   sameAs: [site.social.instagram, site.social.facebook],
   description: site.description,
+};
+// En las demás páginas alcanza con la ficha mínima: Google une todo por @id.
+const orgRef = { '@type': 'NGO', '@id': org['@id'], name: org.name, url: org.url, logo: org.logo, sameAs: org.sameAs };
+// Filiales: solo datos que ya se muestran en Contacto (sin nombres de personas).
+const orgFiliales = {
+  ...org,
+  department: filiales.filter((f) => !f.hq).map((f) => ({
+    '@type': 'NGO',
+    name: `${site.name} ${f.city}`,
+    email: f.email,
+    telephone: f.phones.map((p) => (p.startsWith('+') ? p : `+54 ${p}`)),
+    areaServed: f.city,
+    ...(f.address ? { address: { '@type': 'PostalAddress', streetAddress: f.address, addressLocality: f.city, addressCountry: 'AR' } } : {}),
+  })),
 };
 
 // ---------- Formulario reutilizable ----------
@@ -235,7 +254,7 @@ ${ctaBand({
   primary: btn('Quiero apadrinar', '/colaborar/#apadrinar', 'lime', ' data-magnetic'),
   secondary: link('Hablemos', '/contacto/', ' data-light'),
 })}`;
-  return page({ path: '/', title: 'Inicio', description: site.description, body, bodyClass: 'is-home', jsonld: [org, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'FONBEC', url: site.url, inLanguage: 'es-AR' }] });
+  return page({ path: '/', title: 'FONBEC: becas para estudiantes y padrinazgo en Argentina', description: 'Fundación que une a estudiantes de entornos vulnerables con padrinos y madrinas: beca mensual, cartas y acompañamiento en Argentina y Bolivia desde 1999.', graph: [org], pageType: 'WebPage', body, bodyClass: 'is-home' });
 }
 
 // =================================================================== QUIÉNES SOMOS
@@ -308,7 +327,7 @@ ${pageHero({
 </section>
 
 ${ctaBand({ title: 'Conocé el impacto <em>de este trabajo.</em>', text: 'Cifras, presencia territorial, empresas que nos acompañan y documentación institucional.', primary: btn('Impacto y transparencia', '/impacto/', 'lime'), secondary: link('Nuestra historia', '/historia/', ' data-light') })}`;
-  return page({ path: '/quienes-somos/', title: 'Quiénes somos', description: 'Desde 1999, FONBEC une a estudiantes de entornos vulnerables con padrinos y madrinas. Conocé nuestra misión, los 5 pilares y nuestra red de voluntarios.', body, breadcrumbs: crumbs, jsonld: [org] });
+  return page({ path: '/quienes-somos/', title: 'Quiénes somos: fundación educativa desde 1999', description: 'Conocé FONBEC, la fundación que desde 1999 une a estudiantes de entornos vulnerables con padrinos y madrinas: misión, 5 pilares y red de voluntarios.', graph: [org], pageType: 'AboutPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== HISTORIA
@@ -335,7 +354,7 @@ ${pageHero({ kicker: 'Nuestra historia', title: 'Más de dos décadas <em>abrien
   </div>
 </section>
 ${ctaBand({ title: 'La próxima página <em>la escribimos juntos.</em>', primary: btn('Sumate', '/colaborar/', 'lime'), secondary: link('Ver historias', '/historias/', ' data-light') })}`;
-  return page({ path: '/historia/', title: 'Nuestra historia', description: 'De 1999 a hoy: los hitos de FONBEC, el Fondo de Becas para Estudiantes que hoy acompaña a más de 2.000 becarios en Argentina y Bolivia.', body, breadcrumbs: crumbs });
+  return page({ path: '/historia/', title: 'Nuestra historia: becas para estudiantes desde 1999', description: 'De 1999 a hoy: los hitos de FONBEC, el Fondo de Becas para Estudiantes que acompaña a más de 2.000 becarios en Argentina y Bolivia.', graph: [orgRef], pageType: 'AboutPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== QUÉ HACEMOS
@@ -407,7 +426,7 @@ ${pageHero({ kicker: 'Qué hacemos', title: 'Becas que vienen <em>con compañía
 </section>
 
 ${ctaBand({ title: '¿Querés acompañar <em>a un estudiante?</em>', primary: btn('Quiero apadrinar', '/colaborar/#apadrinar', 'lime'), secondary: link('Otras formas de colaborar', '/colaborar/', ' data-light') })}`;
-  return page({ path: '/que-hacemos/', title: 'Qué hacemos', description: 'El programa de becas de FONBEC: aporte mensual de padrinos, mediadores voluntarios, cartas, encuentros y acompañamiento de la primaria a los estudios superiores.', body, breadcrumbs: crumbs });
+  return page({ path: '/que-hacemos/', title: 'Cómo funciona el programa de becas', description: 'Beca mensual aportada por padrinos y madrinas, mediadores voluntarios, cartas y encuentros: así acompaña FONBEC desde la primaria a los estudios superiores.', graph: [orgRef], pageType: 'WebPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== IMPACTO
@@ -483,7 +502,7 @@ ${pageHero({ kicker: 'Impacto y transparencia', title: 'Resultados que <em>tiene
 </section>
 
 ${ctaBand({ title: 'Tu empresa también <em>puede ser madrina.</em>', text: 'Existen tantas modalidades de padrinazgo como deseos de ayudar, incluido el padrinazgo compartido entre empresa y empleados.', primary: btn('Hablemos de RSE', '/colaborar/?motivo=empresa#empresas', 'lime'), secondary: '' })}`;
-  return page({ path: '/impacto/', title: 'Impacto y transparencia', description: 'Más de 2.000 becarios en más de 50 ciudades, con 16 filiales en Argentina y 2 sedes en Bolivia. Impacto, reconocimientos, balances y empresas que apoyan.', body, breadcrumbs: crumbs });
+  return page({ path: '/impacto/', title: 'Impacto, balances y transparencia', description: 'Más de 2.000 becarios en más de 50 ciudades de Argentina y Bolivia. Descargá los balances de FONBEC y conocé sus reconocimientos y las empresas que apoyan.', graph: [orgRef], pageType: 'WebPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== HISTORIAS
@@ -546,7 +565,7 @@ ${gradsBlock()}
 </section>
 
 ${ctaBand({ title: '¿Sos parte de FONBEC? <em>Contanos tu historia.</em>', text: 'Si fuiste becario, sos padrino, madrina, mediador o voluntario, nos encantaría escucharte.', primary: btn('Compartir mi historia', '/contacto/?motivo=historia#formulario', 'lime'), secondary: link('Quiero apadrinar', '/colaborar/#apadrinar', ' data-light') })}`;
-  return page({ path: '/historias/', title: 'Historias', description: 'Historias reales de becarios, padrinos, madrinas y mediadores de FONBEC: de ahijados que se volvieron padrinos a becarios que hoy son profesionales.', body, breadcrumbs: crumbs });
+  return page({ path: '/historias/', title: 'Historias reales de becarios, padrinos y madrinas', description: 'Un becario que hoy es abogado de la UBA, ahijados que se volvieron padrinos y docentes que abren puertas: historias reales de la fundación FONBEC.', graph: [orgRef], pageType: 'CollectionPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== COLABORAR
@@ -655,7 +674,7 @@ ${pageHero({ kicker: 'Colaborar', title: 'Tu ayuda llega <em>con nombre y apelli
     ${contactForm({ id: 'f-colaborar', motivo: 'voluntariado', title: 'Formulario de colaboración' })}
   </div>
 </section>`;
-  return page({ path: '/colaborar/', title: 'Cómo colaborar', description: 'Apadriná a un estudiante, doná como Amigo de FONBEC, sumate como voluntario o involucrá a tu empresa. Todas las formas de colaborar con FONBEC.', body, breadcrumbs: crumbs });
+  return page({ path: '/colaborar/', title: 'Apadriná a un estudiante, doná o sé voluntario', description: 'Apadriná a un estudiante con una beca mensual, doná el monto que puedas, sumate como voluntario o involucrá a tu empresa. Así podés colaborar con FONBEC.', graph: [orgRef], pageType: 'WebPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== CONTACTO
@@ -698,7 +717,7 @@ ${pageHero({ kicker: 'Contacto', title: 'Esperamos <em>tu contacto.</em>', lede:
     <p class="fil-empty" hidden data-fil-empty>No encontramos esa ciudad. Escribinos a <a href="mailto:${site.email}">${site.email}</a> y te orientamos.</p>
   </div>
 </section>`;
-  return page({ path: '/contacto/', title: 'Contacto', description: 'Contactá a FONBEC por formulario, correo o WhatsApp, o comunicate con la filial de tu ciudad en Argentina o Bolivia.', body, breadcrumbs: crumbs, jsonld: [org] });
+  return page({ path: '/contacto/', title: 'Contacto y filiales en Argentina y Bolivia', description: 'Escribí a FONBEC por formulario, correo o WhatsApp, o contactá a la filial de tu ciudad: Buenos Aires, Córdoba, Rosario, Mendoza, Santa Fe y más.', graph: [orgFiliales], pageType: 'ContactPage', body, breadcrumbs: crumbs });
 }
 
 // =================================================================== 404

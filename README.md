@@ -45,7 +45,7 @@ Sitio institucional completo, estático y sin dependencias de ejecución.
 
 - HTML semántico + CSS + JavaScript clásico. Sin frameworks ni librerías en tiempo de ejecución (CSS ≈ 70 KB, JS ≈ 20 KB sin comprimir).
 - Imágenes WebP con carga diferida, `width`/`height` para evitar saltos y `fetchpriority` en la imagen principal.
-- SEO: título y descripción por página, canonical, Open Graph + Twitter Card, datos estructurados (NGO, BreadcrumbList, NewsArticle), `sitemap.xml`, `robots.txt`, URLs amigables y **redirecciones 301** desde las URLs del WordPress anterior (`?page_id=`, `?p=`).
+- SEO: título y descripción por página, canonical, Open Graph + Twitter Card, datos estructurados (NGO con filiales, WebSite, WebPage, BreadcrumbList), `sitemap.xml` con imágenes y fecha real de cambio (`src/data/lastmod.json`), Google Search Console verificado con `src/static/googlef7e2051003b4ed2d.html` (no borrar), `robots.txt`, URLs amigables y **redirecciones 301** desde las URLs del WordPress anterior (`?page_id=`, `?p=`).
 - Accesibilidad: enlace “saltar al contenido”, foco visible, menú móvil con trampa de foco y Esc, pestañas ARIA con teclado, formularios con mensajes de error asociados, `prefers-reduced-motion`.
 - Formularios: validación en el navegador y en el servidor (`enviar.php`, con honeypot y límite por IP). Si el hosting no tiene PHP, el sitio ofrece enviar el mensaje por correo ya redactado.
 

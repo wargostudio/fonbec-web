@@ -4,7 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const files = [];
-(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(dist);
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f) && files.push(p); } })(dist);
 const pageIds = {}; const issues = [];
 const rel = (f) => f.replace(dist, '') || '/';
 for (const f of files) {
@@ -15,9 +15,18 @@ for (const f of files) {
   pageIds[rel(f)] = new Set(ids);
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) issues.push(`${rel(f)}: ${h1} h1`);
-  if (!/<title>[^<]{10,}<\/title>/.test(h)) issues.push(`${rel(f)}: title`);
+  const title = h.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+  if (title.length < 25 || title.length > 62) issues.push(`${rel(f)}: title ${title.length} chars`);
+  if ((globalThis.__titles ||= new Set()).has(title)) issues.push(`${rel(f)}: title repetido`);
+  globalThis.__titles.add(title);
+  if (!/noindex/.test(h)) {
+    if (!/<link rel="canonical"/.test(h)) issues.push(`${rel(f)}: sin canonical`);
+    const ld = [...h.matchAll(/application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (ld.length !== 1) issues.push(`${rel(f)}: ${ld.length} bloques JSON-LD`);
+    for (const m of ld) { try { const s = m[1]; const g = JSON.parse(s)['@graph']; const ids = new Set(g.map((x) => x['@id'])); for (const r of s.matchAll(/\{"@id":"([^"]+)"\}/g)) if (!ids.has(r[1])) issues.push(`${rel(f)}: JSON-LD sin definir ${r[1]}`); } catch (e) { issues.push(`${rel(f)}: JSON-LD inválido ${e.message}`); } }
+  }
   const desc = h.match(/name="description" content="([^"]*)"/);
-  if (!desc || desc[1].length < 50 || desc[1].length > 175) issues.push(`${rel(f)}: description ${desc ? desc[1].length : 0} chars`);
+  if (!desc || desc[1].length < 50 || desc[1].length > 160) issues.push(`${rel(f)}: description ${desc ? desc[1].length : 0} chars`);
   for (const m of h.matchAll(/<img\s[^>]*>/g)) { if (!/\salt="/.test(m[0])) issues.push(`${rel(f)}: img sin alt ${m[0].slice(0, 80)}`); const s = m[0].match(/src="([^"]+)"/)[1]; if (s.startsWith('/') && !existsSync(join(dist, s))) issues.push(`${rel(f)}: img rota ${s}`); }
   for (const m of h.matchAll(/href="([^"]*)"/g)) {
     const u = m[1];

@@ -150,13 +150,23 @@ function footer() {
 }
 
 // ---------- documento ----------
-export function page({ path, title, description, body, ogImage = '/assets/img/og-fonbec.jpg', bodyClass = '', jsonld = [], type = 'website', breadcrumbs = null, noindex = false }) {
-  const fullTitle = path === '/' ? `${site.name} — ${site.tagline} | Becas, padrinos y acompañamiento` : `${title} | ${site.name}`;
+export function page({ path, title, description, body, ogImage = '/assets/img/og-fonbec.jpg', bodyClass = '', graph = [], pageType = 'WebPage', type = 'website', breadcrumbs = null, noindex = false }) {
+  // `title` es el título para buscadores; la marca se agrega al final (la home ya la incluye).
+  const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
   const url = site.url + path;
-  const ld = [...jsonld];
-  if (breadcrumbs) {
+  // Un único grafo de datos estructurados por página, con las entidades enlazadas por @id.
+  const ld = noindex ? [] : [
+    ...graph,
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, alternateName: site.tagline, url: `${site.url}/`, inLanguage: 'es-AR', publisher: { '@id': `${site.url}/#org` } },
+    {
+      '@type': pageType, '@id': `${url}#webpage`, url, name: fullTitle, description, inLanguage: 'es-AR',
+      isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#org` },
+      ...(breadcrumbs ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+    },
+  ];
+  if (breadcrumbs && !noindex) {
     ld.push({
-      '@context': 'https://schema.org',
+      '@id': `${url}#breadcrumb`,
       '@type': 'BreadcrumbList',
       itemListElement: [{ name: 'Inicio', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: site.url + b.path })),
     });
@@ -168,18 +178,20 @@ export function page({ path, title, description, body, ogImage = '/assets/img/og
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#073c35">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="FONBEC">
 <meta property="og:locale" content="${site.locale}">
-<meta property="og:title" content="${esc(path === '/' ? `${site.name} — ${site.tagline}` : title)}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.url}${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${site.name} — ${site.tagline}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -190,7 +202,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="stylesheet" href="/css/styles.css?v=${v}">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="/js/main.js?v=${v}"></script>
-${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
+${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${bodyClass}">
 ${header(path)}

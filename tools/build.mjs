@@ -1,5 +1,6 @@
 // Generador estático de FONBEC (solo en desarrollo: `node tools/build.mjs`).
 // Produce la carpeta `dist/` lista para subir a cualquier hosting (Hostinger, Netlify, etc.).
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,14 +15,14 @@ mkdirSync(out, { recursive: true });
 cpSync(join(root, 'src/static'), out, { recursive: true });
 
 const pages = [
-  ['/', P.home(), 1.0],
-  ['/quienes-somos/', P.quienesSomos(), 0.9],
-  ['/historia/', P.historia(), 0.7],
-  ['/que-hacemos/', P.queHacemos(), 0.9],
-  ['/impacto/', P.impacto(), 0.8],
-  ['/historias/', P.historias(), 0.8],
-  ['/colaborar/', P.colaborar(), 1.0],
-  ['/contacto/', P.contacto(), 0.8],
+  ['/', P.home()],
+  ['/quienes-somos/', P.quienesSomos()],
+  ['/historia/', P.historia()],
+  ['/que-hacemos/', P.queHacemos()],
+  ['/impacto/', P.impacto()],
+  ['/historias/', P.historias()],
+  ['/colaborar/', P.colaborar()],
+  ['/contacto/', P.contacto()],
 ];
 
 for (const [path, html] of pages) {
@@ -31,12 +32,23 @@ for (const [path, html] of pages) {
 }
 writeFileSync(join(out, '404.html'), P.notFound());
 
+// Sitemap: la fecha de cada página cambia solo si cambió su contenido (Google ignora las fechas
+// que se actualizan siempre). Se guarda en src/data/lastmod.json.
 const today = new Date().toISOString().slice(0, 10);
+const lastmodFile = join(root, 'src/data/lastmod.json');
+const known = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, 'utf8')) : {};
+const lastmod = {};
+for (const [path, html] of pages) {
+  const hash = createHash('sha1').update(html.slice(html.indexOf('<main'), html.indexOf('</main>'))).digest('hex').slice(0, 12);
+  lastmod[path] = known[path]?.hash === hash ? known[path] : { hash, date: today };
+}
+writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 2) + '\n');
+const pageImages = (html) => [...new Set([...html.slice(html.indexOf('<main'), html.indexOf('</main>')).matchAll(/<img [^>]*src="(\/assets\/img\/[^"/]+)" alt="[^"]+"/g)].map((m) => m[1]))].filter((s) => !/logo|qr/.test(s));
 writeFileSync(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(([path, , pr, date]) => `  <url><loc>${site.url}${path}</loc><lastmod>${date || today}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map(([path, html]) => `  <url><loc>${site.url}${path}</loc><lastmod>${lastmod[path].date}</lastmod>${pageImages(html).map((s) => `<image:image><image:loc>${site.url}${s}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `
 );
@@ -96,6 +108,10 @@ Options -Indexes
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # /index.html → / (una sola dirección por página)
+  RewriteCond %{THE_REQUEST} ^\\S+\\s/([^?\\s]*/)?index\\.html[?\\s]
+  RewriteRule ^ /%1 [R=301,L,NE]
 
   # Redirecciones desde el sitio WordPress anterior
 ${rules}
